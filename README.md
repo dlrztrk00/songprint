@@ -3,6 +3,8 @@
 Drop a song on the page and get its fingerprint: a poster drawn only from its
 notes and loudness. Everything runs in the browser; the file is never uploaded.
 
+**Try it: https://dlrztrk00.github.io/songprint/**
+
 ![Six fingerprints of my own songs: three versions of the same song share one shape with different lines, and three other songs each have their own](docs/prints.jpg)
 
 The top row is three versions of one song of mine. Same shape, different lines.
