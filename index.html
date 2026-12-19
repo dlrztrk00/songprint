@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Songprint: every song has a fingerprint</title>
+<meta name="description" content="Drop a song and get its fingerprint: a poster drawn only from its notes and loudness. The file never leaves your computer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23c8321f' stroke-width='2.5'%3E%3Cellipse cx='16' cy='16' rx='11' ry='14'/%3E%3Cellipse cx='15' cy='17' rx='6.5' ry='9'/%3E%3Cellipse cx='14.5' cy='18' rx='2' ry='3.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="side">
+    <h1>Every song has a fingerprint.</h1>
+    <p class="lede" id="status" role="status">Drop one anywhere on this page to see it. The file never leaves your computer.</p>
+
+    <label class="pick"><input type="file" id="file" accept="audio/*,.m4a,.mp3,.wav,.flac,.aif,.aiff,.ogg"><span>Choose a song</span></label>
+
+    <div class="made">
+      <div class="player">
+        <button id="play" type="button" aria-label="Play">Play</button>
+        <input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Position in the song">
+        <output id="time">0:00</output>
+      </div>
+      <label class="field">Title on the poster<input id="title" type="text" maxlength="60" autocomplete="off"></label>
+      <div class="save">
+        <button id="png" type="button">Save as PNG</button>
+        <button id="svg" type="button">Save as SVG</button>
+      </div>
+    </div>
+
+    <details>
+      <summary>How to read it</summary>
+      <p>The centre is the first second and the rim is the last. Each ridge is a moment in between; click one to hear it.</p>
+      <p>Direction is the note, with C at the top and its closest relatives beside it. The print stretches towards the notes the song leans on.</p>
+      <p>Loud moments leave thick ridges and quiet ones thin or broken lines. Bright, noisy sound roughens the edges. The colour comes from the key, which is a guess.</p>
+      <p>A cover in the same key keeps the shape of the original and changes the lines.</p>
+    </details>
+  </section>
+  <div class="sheet" id="sheet"></div>
+</main>
+<div class="drop" aria-hidden="true">Drop it</div>
+<audio id="audio" preload="auto"></audio>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
